@@ -5,21 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sip & Silk – Premium Indian Coffee House</title>
     <style>
-        /* --- PREMIUM INDIAN CAFE STYLES --- */
+        /* --- ULTRA-PREMIUM INDIAN CAFE STYLES --- */
         :root {
-            --gold: #D4AF37;       /* Warm Cardamom Gold */
-            --gold-dark: #AA7C11;  /* Deep Brass Accent */
-            --charcoal: #141414;   /* Royal Matte Charcoal */
-            --ivory: #FBF9F4;      /* Soft Luxury Linen Ivory */
+            --gold: #D4AF37;       
+            --gold-dark: #AA7C11;  
+            --charcoal: #0a0a0a;   
+            --charcoal-light: #1a1a1a;
+            --ivory: #FBF9F4;      
             --ivory-dark: #F3ECE2;
-            --text-dark: #2A2A2A;
-            --text-muted: #6B6B6B;
+            --text-dark: #1f1f1f;
+            --text-muted: #737373;
             --font-serif: 'Playfair Display', Georgia, serif;
             --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --transition-slow: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* Import Elegant Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght=0,400;0,500;0,600;1,400&display=swap');
 
         * {
             margin: 0;
@@ -32,22 +34,59 @@
             scroll-behavior: smooth;
         }
 
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--charcoal);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+        }
+        
+        /* Custom Text Selection */
+        ::selection {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
         body {
             background-color: var(--ivory);
             color: var(--text-dark);
             line-height: 1.7;
             letter-spacing: 0.02em;
+            overflow-x: hidden;
         }
 
-        /* Glassmorphic Navbar */
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-slow);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphic Navbar - Dynamic */
         header {
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            background: rgba(20, 20, 20, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(10, 10, 10, 0.4); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.0);
+            transition: var(--transition-slow);
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(212, 175, 55, 0.15);
         }
 
@@ -55,9 +94,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 5%;
+            padding: 1.8rem 5%;
             max-width: 1400px;
             margin: 0 auto;
+            transition: padding 0.4s ease;
+        }
+
+        header.scrolled .navbar {
+            padding: 1.2rem 5%;
         }
 
         .logo {
@@ -77,27 +121,73 @@
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2.5rem;
+            gap: 3rem;
         }
 
         .nav-links li a {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.2em;
             font-weight: 500;
             transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            background-color: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
         }
 
         .nav-links li a:hover {
             color: var(--gold);
         }
 
-        /* Hero Section */
-        .hero {
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Zoom Effect */
+        .hero-wrapper {
             height: 100vh;
-            background: linear-gradient(rgba(20,20,20,0.55), rgba(20,20,20,0.75)), url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1800') no-repeat center center/cover;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=2000') no-repeat center center/cover;
+            animation: slowZoom 20s ease-in-out infinite alternate;
+            z-index: -2;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.6), rgba(10,10,10,0.85));
+            z-index: -1;
+        }
+
+        .hero {
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -105,123 +195,156 @@
             text-align: center;
             color: #fff;
             padding: 0 1rem;
+            position: relative;
+            z-index: 1;
         }
 
         .hero-badge {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 0.3em;
+            letter-spacing: 0.4em;
             color: var(--gold);
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             font-weight: 500;
+            animation: fadeInDown 1.5s ease;
         }
 
         .hero h1 {
             font-family: var(--font-serif);
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 400;
-            line-height: 1.2;
+            line-height: 1.1;
             margin-bottom: 1.5rem;
             max-width: 900px;
+            animation: fadeInUp 1.5s ease 0.3s backwards;
         }
 
         .hero p {
             font-size: 1.1rem;
             font-weight: 300;
-            color: rgba(255,255,255,0.8);
-            margin-bottom: 3rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 3.5rem;
             max-width: 600px;
             letter-spacing: 0.05em;
+            line-height: 1.8;
+            animation: fadeInUp 1.5s ease 0.6s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Buttons styling */
         .btn {
             background-color: transparent;
             color: #fff;
-            padding: 1rem 2.5rem;
+            padding: 1.2rem 3rem;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.25em;
             font-weight: 500;
             border: 1px solid var(--gold);
-            transition: all 0.4s ease;
+            transition: var(--transition-slow);
             cursor: pointer;
+            animation: fadeInUp 1.5s ease 0.9s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--gold);
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
         }
 
         .btn:hover {
-            background-color: var(--gold);
             color: var(--charcoal);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-        }
-
-        .btn-dark {
-            background-color: var(--charcoal);
-            color: #fff;
-            border: 1px solid var(--charcoal);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25);
+            border-color: var(--gold);
         }
         
-        .btn-dark:hover {
-            background-color: transparent;
-            color: var(--charcoal);
-            border: 1px solid var(--charcoal);
-        }
-
         /* Sections General */
         section {
-            padding: 7rem 5% 5rem;
+            padding: 9rem 5% 6rem;
             max-width: 1400px;
             margin: 0 auto;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
 
         .section-subtitle {
             font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 0.3em;
+            letter-spacing: 0.4em;
             color: var(--gold-dark);
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
             display: block;
             font-weight: 500;
         }
 
         .section-title {
             font-family: var(--font-serif);
-            font-size: 2.8rem;
+            font-size: 3.2rem;
             font-weight: 400;
             color: var(--charcoal);
+            line-height: 1.2;
         }
 
-        /* Menu Subsection Categories */
-        .menu-category-title {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 400;
-            color: var(--charcoal);
-            margin: 3rem 0 2rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        /* Menu Subsection Categories with Editorial Imagery */
+        .category-hero {
+            width: 100%;
+            height: 250px;
+            margin: 4rem 0 2rem;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
             display: flex;
             align-items: center;
-            gap: 1rem;
+            justify-content: center;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .category-hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10,10,10,0.5);
         }
 
-        .menu-category-title::after {
-            content: '';
-            flex-grow: 1;
-            height: 1px;
-            background: linear-gradient(to right, rgba(212, 175, 55, 0.2), transparent);
+        .category-hero h3 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: #fff;
+            letter-spacing: 0.05em;
+            font-weight: 400;
         }
 
         /* Editorial List Layout */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 2.5rem 4rem;
+            gap: 3rem 5rem;
+            padding: 2rem 0;
         }
 
         .menu-item {
@@ -229,26 +352,40 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            padding: 1.5rem;
+            border-left: 2px solid transparent;
+            transition: var(--transition-slow);
+        }
+
+        .menu-item:hover {
+            border-left: 2px solid var(--gold);
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateX(10px);
         }
 
         .menu-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
         }
 
         .menu-header h3 {
             font-family: var(--font-serif);
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 500;
             color: var(--charcoal);
+            transition: color 0.3s;
+        }
+
+        .menu-item:hover .menu-header h3 {
+            color: var(--gold-dark);
         }
 
         .menu-dots {
             flex-grow: 1;
-            border-bottom: 1px dotted rgba(20, 20, 20, 0.2);
-            margin: 0 0.8rem;
+            border-bottom: 1px dotted rgba(20, 20, 20, 0.15);
+            margin: 0 1rem;
             position: relative;
             top: -4px;
         }
@@ -257,20 +394,23 @@
             font-family: var(--font-serif);
             color: var(--gold-dark);
             font-weight: 600;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
         }
 
         .menu-desc {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--text-muted);
             font-weight: 300;
+            line-height: 1.6;
         }
 
-        /* Testimonials (Minimal Editorial Slider) */
+        /* Testimonials */
         .reviews-bg {
             background-color: var(--charcoal);
             color: #fff;
             max-width: 100%;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
         }
 
         .reviews-bg .section-title {
@@ -278,7 +418,7 @@
         }
 
         .slider-container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             position: relative;
             padding: 2rem 4rem;
@@ -291,22 +431,27 @@
 
         .slide.active {
             display: block;
-            animation: fadeIn 0.8s ease;
+            animation: fadeScale 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .slide p {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: 1.5rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            color: rgba(255,255,255,0.9);
+            font-size: 1.8rem;
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+            color: rgba(255,255,255,0.95);
         }
 
         .slide h4 {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.3em;
             color: var(--gold);
             font-weight: 500;
         }
@@ -316,102 +461,71 @@
             top: 50%;
             transform: translateY(-50%);
             background: transparent;
-            color: rgba(255,255,255,0.4);
+            color: rgba(255,255,255,0.3);
             border: 1px solid rgba(255,255,255,0.1);
-            width: 50px;
-            height: 50px;
+            width: 55px;
+            height: 55px;
             cursor: pointer;
             border-radius: 50%;
             font-size: 1.2rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s;
+            transition: var(--transition-slow);
         }
 
         .slider-btn:hover {
             color: var(--gold);
             border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
         }
 
-        .prev { left: -20px; }
-        .next { right: -20px; }
+        .prev { left: -30px; }
+        .next { right: -30px; }
 
-        /* Contact & Hours Section */
+        /* Minimalist Contact Section */
         .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: start;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         .contact-details h3 {
             font-family: var(--font-serif);
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 400;
-            margin-bottom: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
             color: var(--charcoal);
+            letter-spacing: 0.02em;
         }
 
         .contact-details p {
             color: var(--text-muted);
             font-weight: 300;
-            margin-bottom: 2.5rem;
-            font-size: 1.05rem;
+            margin-bottom: 3.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
         }
 
-        .contact-form {
-            background: #fff;
-            padding: 3.5rem;
-            border: 1px solid rgba(0,0,0,0.05);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.02);
-        }
-
-        .contact-form h3 {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            font-weight: 400;
-            margin-bottom: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 2rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--charcoal);
-            font-weight: 500;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 1rem 0;
-            border: none;
-            border-bottom: 1px solid rgba(0,0,0,0.1);
-            background: transparent;
-            outline: none;
-            font-size: 1rem;
-            color: var(--text-dark);
+        .contact-details p a {
+            color: var(--gold-dark);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(170, 124, 17, 0.3);
             transition: border-color 0.3s;
         }
 
-        .form-group input:focus, .form-group textarea:focus {
+        .contact-details p a:hover {
             border-bottom-color: var(--gold-dark);
         }
 
         /* Footer */
         footer {
-            background-color: #0F0F0F;
-            color: rgba(255,255,255,0.4);
+            background-color: #050505;
+            color: rgba(255,255,255,0.3);
             text-align: center;
-            padding: 4rem 2rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            font-size: 0.85rem;
+            padding: 5rem 2rem;
+            font-size: 0.8rem;
             letter-spacing: 0.05em;
         }
 
@@ -419,31 +533,22 @@
             margin-bottom: 1rem;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         /* Responsive Layouts */
-        @media (max-width: 992px) {
-            .contact-container { grid-template-columns: 1fr; gap: 4rem; }
-            .hero h1 { font-size: 3rem; }
-            .menu-grid { grid-template-columns: 1fr; gap: 2rem; }
-        }
-
         @media (max-width: 768px) {
             .nav-links { display: none; }
-            .hero h1 { font-size: 2.2rem; }
-            section { padding: 5rem 5% 3rem; }
-            .contact-form { padding: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 6rem 5% 4rem; }
+            .menu-grid { grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem 0; }
             .slider-btn { display: none; }
             .slider-container { padding: 2rem 0; }
+            .slide p { font-size: 1.4rem; }
+            .contact-details h3 { font-size: 1.7rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
+    <header id="navbar">
         <nav class="navbar">
             <a href="#" class="logo">Sip & Silk<span>.</span></a>
             <ul class="nav-links">
@@ -455,22 +560,28 @@
         </nav>
     </header>
 
-    <section id="home" class="hero">
-        <span class="hero-badge">Est. 2026 / Single-Estate Indian Origin</span>
-        <h1>From Malabar Hills to Hand-Woven Luxury</h1>
-        <p>Experience an elevated standard of estate coffee, rare regional spices, and avant-garde Indian gastronomy curated inside a sanctuary of serenity.</p>
-        <a href="#menu" class="btn">Explore the Collection</a>
-    </section>
+    <div class="hero-wrapper" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <section class="hero">
+            <span class="hero-badge">Est. 2026 / Single-Estate Indian Origin</span>
+            <h1>From Malabar Hills to Hand-Woven Luxury</h1>
+            <p>Experience an elevated standard of estate coffee, rare regional spices, and avant-garde Indian gastronomy curated inside a sanctuary of serenity.</p>
+            <a href="#menu" class="btn">Explore the Collection</a>
+        </section>
+    </div>
 
     <section id="menu">
-        <div class="section-header">
+        <div class="section-header reveal">
             <span class="section-subtitle">The Connoisseur’s Ledger</span>
             <h2 class="section-title">The Culinary Collection</h2>
         </div>
 
-        <h3 class="menu-category-title">Artisanal Crop & Extractions</h3>
+        <div class="category-hero reveal" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1500');">
+            <h3>Artisanal Crop & Extractions</h3>
+        </div>
         <div class="menu-grid">
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Monsooned Malabar Pour Over</h3>
                     <div class="menu-dots"></div>
@@ -478,7 +589,7 @@
                 </div>
                 <p class="menu-desc">Rare beans exposed to wild maritime monsoon winds, yielding heavy body and pleasant woodsy notes.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Chikmagalur Single-Estate Espresso</h3>
                     <div class="menu-dots"></div>
@@ -486,7 +597,7 @@
                 </div>
                 <p class="menu-desc">A complex, rich extraction sourced from a single shade-grown high altitude plantation.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>The Silk Nitro Cold Brew</h3>
                     <div class="menu-dots"></div>
@@ -494,7 +605,7 @@
                 </div>
                 <p class="menu-desc">18-hour cold steeped Araku Valley crop, charged with nitrogen for a velvety, Guinness-like cascading texture.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Nilgiri Estate AeroPress</h3>
                     <div class="menu-dots"></div>
@@ -502,19 +613,13 @@
                 </div>
                 <p class="menu-desc">Air-pressure extraction highlighting clear, vibrant notes of lemon-zest and tropical flowers.</p>
             </div>
-            <div class="menu-item">
-                <div class="menu-header">
-                    <h3>Classic Indian Filter Decoction</h3>
-                    <div class="menu-dots"></div>
-                    <span class="menu-price">₹290</span>
-                </div>
-                <p class="menu-desc">Traditional brass-filtered strong brew blended perfectly with aerated frothy organic milk.</p>
-            </div>
         </div>
 
-        <h3 class="menu-category-title">Signature House Infutions</h3>
+        <div class="category-hero reveal" style="background-image: url('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1500');">
+            <h3>Signature House Infusions</h3>
+        </div>
         <div class="menu-grid">
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Saffron & Cardamom Latte</h3>
                     <div class="menu-dots"></div>
@@ -522,7 +627,7 @@
                 </div>
                 <p class="menu-desc">Kashmiri Mongra saffron strands infused with freshly ground green cardamom and double espresso.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Smoked Jaggery Macchiato</h3>
                     <div class="menu-dots"></div>
@@ -530,7 +635,7 @@
                 </div>
                 <p class="menu-desc">Robust espresso layered gently over organic, wood-fired liquid jaggery and micro-foam.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Rose-Water Pistachio Cortado</h3>
                     <div class="menu-dots"></div>
@@ -538,15 +643,7 @@
                 </div>
                 <p class="menu-desc">An elegant, equal balance of espresso and milk gently kissed by organic Kannauj rose distillate.</p>
             </div>
-            <div class="menu-item">
-                <div class="menu-header">
-                    <h3>Iced Spiced Dark Mocha</h3>
-                    <div class="menu-dots"></div>
-                    <span class="menu-price">₹460</span>
-                </div>
-                <p class="menu-desc">Artisanal single-origin Indian dark chocolate melted with espresso and a hint of Guntur chili spirit.</p>
-            </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Cold-Pressed Golden Turmeric Elixir</h3>
                     <div class="menu-dots"></div>
@@ -556,17 +653,19 @@
             </div>
         </div>
 
-        <h3 class="menu-category-title">Elevated Indian Gastronomy</h3>
+        <div class="category-hero reveal" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1500'); background-position: top;">
+            <h3>Elevated Indian Gastronomy</h3>
+        </div>
         <div class="menu-grid">
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
-                    <h3>Truffle & Wild Mushroom Hassleback Samosa</h3>
+                    <h3>Truffle & Wild Mushroom Samosa</h3>
                     <div class="menu-dots"></div>
                     <span class="menu-price">₹550</span>
                 </div>
                 <p class="menu-desc">Flaky laminated pastry stuffed with porcini, local field mushrooms, and a luxurious drizzle of white truffle oil.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Avocado & Curry-Leaf Temper Toast</h3>
                     <div class="menu-dots"></div>
@@ -574,7 +673,7 @@
                 </div>
                 <p class="menu-desc">Artisanal sourdough spread with Haas avocado, tempered mustard seeds, crisp curry leaves, and pink salt.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Pulled Jackfruit Slider in Brioche</h3>
                     <div class="menu-dots"></div>
@@ -582,35 +681,21 @@
                 </div>
                 <p class="menu-desc">12-hour slow-cooked spiced jackfruit tossed in native coastal masalas, encased in butter brioche.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
-                    <h3>Gunpowder P pod Crisp Benedict</h3>
+                    <h3>Gunpowder Podi Crisp Benedict</h3>
                     <div class="menu-dots"></div>
                     <span class="menu-price">₹560</span>
                 </div>
                 <p class="menu-desc">Poached organic eggs resting over crispy mini lentil idlis, glazed with saffron hollandaise and dynamic podi spice.</p>
             </div>
-            <div class="menu-item">
-                <div class="menu-header">
-                    <h3>Artisan Cheese & Chilli Naan Melt</h3>
-                    <div class="menu-dots"></div>
-                    <span class="menu-price">₹490</span>
-                </div>
-                <p class="menu-desc">Woodfired flatbread stuffed with aged white cheddar, gruyère, chopped green chillies, and brushed with organic ghee.</p>
-            </div>
-            <div class="menu-item">
-                <div class="menu-header">
-                    <h3>Spiced Sweet Potato & Quinoa Chaat</h3>
-                    <div class="menu-dots"></div>
-                    <span class="menu-price">₹460</span>
-                </div>
-                <p class="menu-desc">Roasted sweet potato cubes, crispy red quinoa, organic yoghurt dollops, and dynamic mint-tamarind glazes.</p>
-            </div>
         </div>
 
-        <h3 class="menu-category-title">Viennoiserie & Mithai-Fusions</h3>
+        <div class="category-hero reveal" style="background-image: url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1500');">
+            <h3>Viennoiserie & Mithai-Fusions</h3>
+        </div>
         <div class="menu-grid">
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Pistachio Baklava Croissant</h3>
                     <div class="menu-dots"></div>
@@ -618,7 +703,7 @@
                 </div>
                 <p class="menu-desc">Flaky 72-hour croissant stuffed with crushed Persian pistachios and saturated with light cardamom honey syrup.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Gulab Jamun Cheesecake Tart</h3>
                     <div class="menu-dots"></div>
@@ -626,15 +711,7 @@
                 </div>
                 <p class="menu-desc">Baked vanilla bean cheesecake crust encasing a whole, succulent juicy saffron-soaked gulab jamun sphere.</p>
             </div>
-            <div class="menu-item">
-                <div class="menu-header">
-                    <h3>Dark Chocolate & Kalakand Brownie</h3>
-                    <div class="menu-dots"></div>
-                    <span class="menu-price">₹480</span>
-                </div>
-                <p class="menu-desc">Fudgy 70% dark single origin cocoa brownie layered precisely with grain-textured, sweet milk kalakand fudge.</p>
-            </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Almond Flour Rasmalai Tres Leches</h3>
                     <div class="menu-dots"></div>
@@ -642,7 +719,7 @@
                 </div>
                 <p class="menu-desc">Light sponge cake soaked comprehensively in a blend of three milks infused with real saffron threads.</p>
             </div>
-            <div class="menu-item">
+            <div class="menu-item reveal">
                 <div class="menu-header">
                     <h3>Filter Coffee Infused Tiramisu</h3>
                     <div class="menu-dots"></div>
@@ -655,13 +732,13 @@
 
     <div class="reviews-bg">
         <section id="reviews">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <span class="section-subtitle" style="color: var(--gold);">The Patron Journal</span>
                 <h2 class="section-title">Endorsements</h2>
             </div>
-            <div class="slider-container">
+            <div class="slider-container reveal">
                 <div class="slide active">
-                    <p>"An absolute masterclass in roasting dynamics. The Saffron Latte is an sensory awakening unlike anything in modern culinary design."</p>
+                    <p>"An absolute masterclass in roasting dynamics. The Saffron Latte is a sensory awakening unlike anything in modern culinary design."</p>
                     <h4>— Architectural Digest India</h4>
                 </div>
                 <div class="slide">
@@ -679,11 +756,11 @@
     </div>
 
     <section id="contact">
-        <div class="contact-container">
+        <div class="contact-container reveal">
             <div class="contact-details">
-                <span class="section-subtitle">Reservations & Lounge</span>
+                <span class="section-subtitle">Experience & Lounge</span>
                 <h3>The Salon</h3>
-                <p>We welcome connoisseurs on a walk-in framework. For private estate tasting journeys or curated corporate coffee tasting panels, please write via our terminal.</p>
+                <p>We welcome connoisseurs exclusively on a walk-in framework. For private estate tasting journeys or curated corporate coffee panels, please connect with us directly at <a href="mailto:concierge@sipandsilk.com">concierge@sipandsilk.com</a>.</p>
                 
                 <h3>Hours of Operation</h3>
                 <p>Monday — Friday: 07:00 – 22:00<br>Saturday — Sunday: 08:00 – 23:00</p>
@@ -691,62 +768,69 @@
                 <h3>The Atelier Address</h3>
                 <p>42, Amethyst Estate Enclave,<br>Princes’s Gallery Road, Sector 5</p>
             </div>
-            <div class="contact-form">
-                <h3>Inquiries</h3>
-                <form id="cafeForm" onsubmit="handleFormSubmit(event)">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Your Message</label>
-                        <textarea id="message" rows="3" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-dark">Submit Concierge Request</button>
-                </form>
-            </div>
         </div>
     </section>
 
     <footer>
         <p>&copy; 2026 Sip & Silk Hospitality Group. All Rights Reserved.</p>
-        <p style="font-size: 0.7rem; opacity: 0.5; letter-spacing: 0.15em;">Celebrating High-End Single Origin Indian Coffee Craftsmanship Globally.</p>
+        <p style="font-size: 0.7rem; opacity: 0.5; letter-spacing: 0.15em; text-transform: uppercase;">Celebrating High-End Single Origin Indian Coffee Craftsmanship Globally.</p>
     </footer>
 
     <script>
-        // Testimonial Slider Logic
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Scroll Reveal Animation ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+
+        // --- Testimonial Slider Logic ---
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
 
         function changeSlide(direction) {
-            slides[currentSlide].classList.remove('active');
             currentSlide += direction;
-
-            if (currentSlide >= slides.length) {
-                currentSlide = 0;
-            } else if (currentSlide < 0) {
-                currentSlide = slides.length - 1;
-            }
-
-            slides[currentSlide].classList.add('active');
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            showSlide(currentSlide);
+            resetInterval();
         }
 
-        // Auto slide change every 7 seconds
-        setInterval(() => {
-            changeSlide(1);
-        }, 7000);
-
-        // Premium Form Submission Simulation
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('name').value;
-            alert(`Namaste ${name}. Your request has been securely dispatched to our guest relations concierge. We look forward to hosting you.`);
-            document.getElementById('cafeForm').reset();
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => { changeSlide(1); }, 7000);
         }
+        
+        resetInterval(); 
     </script>
 </body>
 </html>
